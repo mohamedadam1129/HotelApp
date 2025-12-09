@@ -48,7 +48,7 @@ namespace HotelApp
                     Console.ReadKey(); 
                     break;
                     case "3": 
-                    Console.WriteLine("Check out"); 
+                    CheckOut();
                     Console.ReadKey(); 
                     break; 
                     case "4": 
@@ -122,6 +122,53 @@ namespace HotelApp
                 Console.WriteLine("Press any key to return to menu"); 
                 Console.ReadKey(); 
             }
+
+            static void CheckOut()
+            {
+                Console.WriteLine("Check out guest"); 
+
+                Console.WriteLine("Enter Room Number: "); 
+                string input = Console.ReadLine(); 
+                int roomNum = int.Parse(input);
+
+                Room selectedRoom = null; 
+
+                foreach (Room r in rooms)
+                {
+                    if (r.Roomnumber == roomNum)
+                    {
+                        selectedRoom = r; 
+                        break; 
+                    }
+                }
+                if (selectedRoom == null)
+                {
+                    Console.WriteLine("Room not found"); 
+                }
+                else if (selectedRoom.Status != RoomStatus.Occupied)
+                {
+                    Console.WriteLine("Error: this room is not currently occupied");
+                }
+                else
+                {
+                    Console.WriteLine($"Checking out guest: {selectedRoom.GuestName}");
+
+                    selectedRoom.GuestName = "None"; 
+                    selectedRoom.Status = RoomStatus.Available; 
+
+                    fileHandler.SaveRooms(roomFilePath, rooms); 
+
+                    Console.WriteLine("Check out successful!");  
+                }
+
+                Console.WriteLine("Press any key to return to menu"); 
+                Console.ReadKey();
+            }
+
+          
+
+
+
         }
 
         static bool AttemptLogin()

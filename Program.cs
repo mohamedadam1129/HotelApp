@@ -33,7 +33,8 @@ namespace HotelApp
                 Console.WriteLine("1. Show Room Status"); 
                 Console.WriteLine("2. Check In Guest");
                 Console.WriteLine("3. Check Out Guest"); 
-                Console.WriteLine("4. Exit"); 
+                Console.WriteLine("4. Mark room as Unavailable");
+                Console.WriteLine("5. Exit"); 
                 Console.Write("Select an option:"); 
 
                 string choice = Console.ReadLine(); 
@@ -52,6 +53,9 @@ namespace HotelApp
                     Console.ReadKey(); 
                     break; 
                     case "4": 
+                    MarkUnavailable(); 
+                    break; 
+                    case "5":
                     return; 
                     default:
                     Console.WriteLine("Invalid choice. Try again"); 
@@ -165,7 +169,44 @@ namespace HotelApp
                 Console.ReadKey();
             }
 
-          
+          static void MarkUnavailable()
+            {
+                Console.WriteLine("Mark room as unavailable"); 
+
+                Console.Write("Enter Room Number: "); 
+                string input = Console.ReadLine(); 
+                int roomNum = int.Parse(input); 
+
+                Room selectedRoom = null; 
+
+                foreach (Room r in rooms)
+                {
+                    if (r.Roomnumber == roomNum)
+                    {
+                        selectedRoom = r; 
+                        break; 
+                    }
+                }
+
+                if (selectedRoom == null)
+                {
+                    Console.WriteLine("Room not found"); 
+                }
+                else if (selectedRoom.Status == RoomStatus.Occupied)
+                {
+                    Console.WriteLine($"Error: Room {selectedRoom.Roomnumber}  is currently occupied by {selectedRoom.GuestName}, cannot mark as unavailable"); 
+                }
+                else
+                {
+                    selectedRoom.Status = RoomStatus.Unavailable; 
+                    fileHandler.SaveRooms(roomFilePath, rooms); 
+                    Console.WriteLine($"Room {roomNum} is now marked as unavailable"); 
+                }
+
+                Console.WriteLine("Press any key to return to menu"); 
+                Console.ReadKey(); 
+
+            }
 
 
 

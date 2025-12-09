@@ -44,7 +44,7 @@ namespace HotelApp
                     ShowRoomStatus();
                     break; 
                     case "2":
-                    Console.WriteLine("Check in");
+                    CheckIn(); 
                     Console.ReadKey(); 
                     break;
                     case "3": 
@@ -76,6 +76,50 @@ namespace HotelApp
                     Console.WriteLine();
                 }
                 Console.WriteLine("Press any key to return to menu");
+                Console.ReadKey(); 
+            }
+
+            static void CheckIn()
+            {
+                Console.WriteLine("Check in guest"); 
+                // frågar efter room number
+                Console.Write("Enter Room Number: "); 
+                string input = Console.ReadLine(); 
+                int roomNum = int.Parse(input); 
+
+                // Kollar om rummet finns i listan
+                Room selectedRoom = null; 
+
+                foreach (Room r in rooms)
+                {
+                    if (r.Roomnumber == roomNum)
+                    {
+                        selectedRoom = r; 
+                        break; 
+                    }
+                }
+
+                if (selectedRoom == null)
+                {
+                    Console.WriteLine("Room not found."); 
+                }
+                else if (selectedRoom.Status != RoomStatus.Available)
+                {
+                    Console.WriteLine("Room is not available"); 
+                }
+                else
+                {
+                    Console.Write("Enter Guest Name:"); 
+                    string name = Console.ReadLine(); 
+
+                    selectedRoom.GuestName = name; 
+                    selectedRoom.Status = RoomStatus.Occupied;
+
+                    fileHandler.SaveRooms(roomFilePath, rooms); 
+                    Console.WriteLine("Check in successful!"); 
+                }
+
+                Console.WriteLine("Press any key to return to menu"); 
                 Console.ReadKey(); 
             }
         }

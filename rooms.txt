@@ -1,2 +1,2 @@
-101,Available,None
+101,Occupied,Manuel
 102,Occupied,Manuel

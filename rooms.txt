@@ -1,0 +1,3 @@
+101,Available,None
+102,Occupied,Manuel Noltrop
+103,Unavailable
